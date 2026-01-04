@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres
+    container_name: secrets-postgres
+    environment:
+      POSTGRES_DB: secrets
+      POSTGRES_USER: secrets_user
+      POSTGRES_PASSWORD: secrets_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./sql/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U secrets_user -d secrets"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+  app:
+    build: .
+    container_name: secrets-app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://secrets_user:secrets_pass@postgres:5432/secrets
+      TOKEN_PEPPER: dev-only-pepper-change-me
+    ports:
+      - "8000:8000"
+
+volumes:
+  postgres_data:

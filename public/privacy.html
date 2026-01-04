@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Secrets</title>
+  <meta name="description" content="Privacy policy for Secrets. GDPR compliant. No tracking, no analytics, no personal data collection.">
+  <link rel="canonical" href="https://secrets.morcos.tech/privacy">
+  <meta name="robots" content="index, follow">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1><a href="/">Secrets</a></h1>
+    </header>
+
+    <main class="content-page">
+      <article>
+        <h1>Privacy Policy</h1>
+        <p><em>Last updated: January 4, 2026</em></p>
+
+        <section>
+          <h2>Summary</h2>
+          <p>We do not collect, store, or process personal data. We do not use cookies, analytics, or tracking tools. Your secrets are encrypted client-side and we never have access to the plaintext.</p>
+        </section>
+
+        <section>
+          <h2>What We Collect</h2>
+          <p>We temporarily store:</p>
+          <ul>
+            <li><strong>Encrypted ciphertext:</strong> Your secret, encrypted in your browser using AES-256-GCM. We cannot decrypt this data.</li>
+            <li><strong>Expiration timestamp:</strong> When the secret should be automatically deleted.</li>
+            <li><strong>Token (identifier):</strong> A random UUID used to retrieve the secret.</li>
+          </ul>
+          <p>We explicitly do NOT collect:</p>
+          <ul>
+            <li>IP addresses</li>
+            <li>User agents</li>
+            <li>Cookies</li>
+            <li>Browser fingerprints</li>
+            <li>Analytics or behavioral data</li>
+            <li>Encryption keys (these remain in your browser)</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>How We Use Data</h2>
+          <p>The encrypted ciphertext is stored temporarily to enable one-time retrieval. After retrieval or expiration, the data is permanently deleted. We do not use this data for any other purpose.</p>
+        </section>
+
+        <section>
+          <h2>Data Retention</h2>
+          <ul>
+            <li>Secrets are deleted immediately after being viewed (one-time access).</li>
+            <li>Unviewed secrets are deleted when the TTL expires (1 hour, 1 day, or 1 week).</li>
+            <li>We do not keep backups of deleted secrets.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Third-Party Services</h2>
+          <p>We use Cloudflare for DDoS protection and TLS termination. Cloudflare may log metadata (e.g., IP addresses) for security purposes, but this is handled under their privacy policy. The encryption key (URL fragment) is never sent to Cloudflare or our servers.</p>
+          <p>We do not use:</p>
+          <ul>
+            <li>Google Analytics or any analytics platform</li>
+            <li>Advertising networks</li>
+            <li>Social media tracking pixels</li>
+            <li>Third-party cookies</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Cookies</h2>
+          <p>We do not use cookies. No cookie banner is required.</p>
+        </section>
+
+        <section>
+          <h2>GDPR Compliance</h2>
+          <p>This service is GDPR compliant. Since we do not collect personal data, rights such as access, rectification, and erasure do not apply. The encrypted ciphertext we store cannot be linked to any individual and is deleted within the chosen TTL.</p>
+        </section>
+
+        <section>
+          <h2>Your Rights</h2>
+          <p>You have the right to:</p>
+          <ul>
+            <li><strong>Not be tracked:</strong> We do not track you.</li>
+            <li><strong>Data deletion:</strong> Secrets are automatically deleted after one view or TTL expiration.</li>
+            <li><strong>Transparency:</strong> This policy explains exactly what we store (encrypted data only).</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Security</h2>
+          <p>All data is transmitted over HTTPS (TLS 1.3). Secrets are encrypted client-side using AES-256-GCM. Our server never has access to plaintext data or encryption keys. For more details, see our <a href="/security">Security page</a>.</p>
+        </section>
+
+        <section>
+          <h2>Children's Privacy</h2>
+          <p>This service does not target children under 16. We do not knowingly collect any data from children.</p>
+        </section>
+
+        <section>
+          <h2>Changes to This Policy</h2>
+          <p>We may update this policy to reflect changes in our practices or legal requirements. The "Last updated" date at the top indicates the most recent revision.</p>
+        </section>
+
+        <section>
+          <h2>Contact</h2>
+          <p>For privacy questions, contact: <a href="mailto:privacy@secrets.morcos.tech">privacy@secrets.morcos.tech</a></p>
+        </section>
+      </article>
+    </main>
+
+    <footer>
+      <p>End-to-end encrypted. Zero knowledge. Open source.</p>
+      <nav>
+        <a href="/">Home</a> | 
+        <a href="/how-it-works">How It Works</a> | 
+        <a href="/security">Security</a> | 
+        <a href="/faq">FAQ</a> | 
+        <a href="/terms">Terms</a> | 
+        <a href="/imprint">Imprint</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="/cookie-banner.js"></script>
+</body>
+</html>

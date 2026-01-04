@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ — Secrets</title>
+  <meta name="description" content="Frequently asked questions about Secrets. Learn about encryption, privacy, GDPR compliance, and how to securely share sensitive information.">
+  <link rel="canonical" href="https://secrets.morcos.tech/faq">
+  <meta name="robots" content="index, follow">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1><a href="/">Secrets</a></h1>
+    </header>
+
+    <main class="content-page">
+      <article>
+        <h1>Frequently Asked Questions</h1>
+
+        <section class="faq-item">
+          <h2>Can you read my secrets?</h2>
+          <p>No. Your secrets are encrypted in your browser before being sent to our server. We never have access to the encryption keys, which remain in the URL fragment (the part after #). Even if we wanted to, we cannot decrypt your data.</p>
+        </section>
+
+        <section class="faq-item">
+          <h2>What happens after the secret is viewed?</h2>
+          <p>The encrypted data is immediately and permanently deleted from our database. The link becomes invalid. There is no way to recover the secret after it has been viewed once.</p>
+        </section>
+
+        <section class="faq-item">
+          <h2>Is this GDPR compliant?</h2>
+          <p>Yes. We do not collect personal data. We do not use tracking cookies or analytics. The only data we temporarily store is encrypted ciphertext that we cannot decrypt, along with expiration timestamps. No IP addresses or user identifiers are logged.</p>
+        </section>
+
+        <section class="faq-item">
+          <h2>How long are secrets stored?</h2>
+          <p>Secrets are stored until one of two things happens: (1) they are viewed (one-time access), or (2) the TTL (time-to-live) expires. You choose the TTL when creating a secret: 1 hour, 1 day, or 1 week.</p>
+        </section>
+
+        <section class="faq-item">
+          <h2>What encryption algorithm do you use?</h2>
+          <p>We use AES-256-GCM, a modern authenticated encryption standard. The encryption key is 256 bits (32 bytes) of cryptographically secure random data. Each secret uses a unique 12-byte IV (initialization vector).</p>
+        </section>
+
+        <section class="faq-item">
+          <h2>Can I use this for large files?</h2>
+          <p>No. This service is designed for small secrets like passwords, API keys, and short messages. The maximum size is 32 KB. For larger files, consider end-to-end encrypted file sharing services.</p>
+        </section>
+
+        <section class="faq-item">
+          <h2>What if I accidentally close the tab before copying the link?</h2>
+          <p>Unfortunately, the link is only shown once when you create the secret. If you lose it, you'll need to create a new secret. This is a security feature: we don't store enough information to regenerate the link.</p>
+        </section>
+
+        <section class="faq-item">
+          <h2>Can the recipient view the secret multiple times?</h2>
+          <p>No. The secret is deleted immediately after the first view. If they need to see it again, they should copy it before closing the page.</p>
+        </section>
+
+        <section class="faq-item">
+          <h2>Is the link logged anywhere?</h2>
+          <p>The server never sees the encryption key (the part after # in the URL), as URL fragments are not sent in HTTP requests. We do not log access attempts, IP addresses, or user agents. Cloudflare may log metadata for DDoS protection, but this does not include the encryption key.</p>
+        </section>
+
+        <section class="faq-item">
+          <h2>What happens if the server is hacked?</h2>
+          <p>An attacker would only gain access to encrypted ciphertext. Without the encryption keys (which are never sent to or stored on the server), the data cannot be decrypted. This is the core principle of zero-knowledge architecture.</p>
+        </section>
+
+        <section class="faq-item">
+          <h2>Can I trust this service?</h2>
+          <p>We've designed this service with maximum transparency. The code is open source, and the encryption happens entirely in your browser using standard Web Crypto APIs. You can inspect the source code and verify that no plaintext secrets are sent to the server.</p>
+        </section>
+
+        <section class="faq-item">
+          <h2>Do you use cookies or tracking?</h2>
+          <p>No. We do not use cookies, analytics, or any third-party tracking scripts. There are no ads. Your privacy is fully respected.</p>
+        </section>
+
+        <section class="faq-item">
+          <h2>Is this free?</h2>
+          <p>Yes. This service is free to use. There are no paid tiers or hidden costs.</p>
+        </section>
+
+        <section class="faq-item">
+          <h2>Can I self-host this?</h2>
+          <p>Yes. The code is open source. You can deploy your own instance on your infrastructure. Check the GitHub repository for deployment instructions.</p>
+        </section>
+
+        <section class="faq-item">
+          <h2>What if I share the link publicly by mistake?</h2>
+          <p>The link will work for the first person who opens it. After that, the secret is deleted. If you realize you shared it with the wrong person, there's no way to revoke access if they've already viewed it. Be careful when sharing.</p>
+        </section>
+      </article>
+    </main>
+
+    <footer>
+      <p>End-to-end encrypted. Zero knowledge. Open source.</p>
+      <nav>
+        <a href="/">Home</a> | 
+        <a href="/how-it-works">How It Works</a> | 
+        <a href="/security">Security</a> | 
+        <a href="/privacy">Privacy</a> | 
+        <a href="/terms">Terms</a> | 
+        <a href="/imprint">Imprint</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="/cookie-banner.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secrets — Secure One-Time Secret Sharing with End-to-End Encryption</title>
+  <meta name="description" content="Share passwords and sensitive data securely. End-to-end encrypted, zero-knowledge, one-time links that self-destruct. No tracking, no storage of plaintext.">
+  <link rel="canonical" href="https://secrets.morcos.tech/">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Secrets — Secure One-Time Secret Sharing">
+  <meta property="og:description" content="Share passwords securely with encrypted one-time links that self-destruct after viewing.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://secrets.morcos.tech/">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Secrets",
+    "description": "Secure one-time secret sharing with end-to-end encryption",
+    "applicationCategory": "SecurityApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <!-- Landing view (default) -->
+    <div id="landing-view">
+      <header>
+        <h1>Secrets</h1>
+        <p class="tagline">Share a secret link that self-destructs</p>
+      </header>
+
+      <main>
+        <section class="create-card">
+          <h2>Create a Secret</h2>
+          <form id="create-form">
+            <div class="form-group">
+              <label for="secret-input">Your Secret</label>
+              <textarea 
+                id="secret-input" 
+                placeholder="Paste your password, API key, or sensitive message here..."
+                rows="6"
+                maxlength="32768"
+                required
+              ></textarea>
+              <span class="char-count"><span id="char-count">0</span> / 32768</span>
+            </div>
+            
+            <div class="form-group">
+              <label for="ttl-select">Link expires after</label>
+              <select id="ttl-select">
+                <option value="3600" selected>1 hour</option>
+                <option value="86400">1 day</option>
+                <option value="604800">1 week</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn-primary">Create Secret Link</button>
+            
+            <div id="create-error" class="error hidden"></div>
+          </form>
+
+          <div id="result-box" class="result-box hidden">
+            <div class="result-content">
+              <p class="result-label">Your secret link (share this once):</p>
+              <div class="link-display">
+                <input type="text" id="secret-link" readonly>
+                <button id="copy-link-btn" class="btn-secondary">Copy</button>
+              </div>
+              <p class="warning">⚠️ This link will only work once. The secret will be deleted after viewing.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="how-it-works">
+          <h2>How It Works</h2>
+          <div class="cards">
+            <div class="card">
+              <div class="card-icon">🔒</div>
+              <h3>Client-Side Encryption</h3>
+              <p>Your secret is encrypted in your browser before leaving your device. The server never sees the plaintext.</p>
+            </div>
+            <div class="card">
+              <div class="card-icon">🔗</div>
+              <h3>One-Time Link</h3>
+              <p>The link works only once. After the recipient views it, the encrypted data is permanently deleted.</p>
+            </div>
+            <div class="card">
+              <div class="card-icon">⏱️</div>
+              <h3>Auto-Expiry</h3>
+              <p>Secrets expire after your chosen time period, even if never viewed.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="why-secure">
+          <h2>Why It's Secure</h2>
+          <p>We use AES-256-GCM encryption. The encryption key never leaves your browser. The server stores only encrypted data and cannot decrypt it. After one view, everything is deleted permanently.</p>
+        </section>
+
+        <section class="who-its-for">
+          <h2>Who Uses This</h2>
+          <ul>
+            <li><strong>Developers:</strong> Share API keys and credentials securely</li>
+            <li><strong>Teams:</strong> Exchange sensitive information without email trails</li>
+            <li><strong>Individuals:</strong> Send passwords to family and friends safely</li>
+          </ul>
+        </section>
+
+        <section class="trust-privacy">
+          <h2>Privacy Promise</h2>
+          <p>No analytics. No tracking. No ads. We don't log your secrets or IP addresses. GDPR compliant.</p>
+          <a href="/privacy">Privacy Policy</a> | <a href="/how-it-works">How It Works</a> | <a href="/security">Security Details</a>
+        </section>
+      </main>
+
+      <footer>
+        <p>End-to-end encrypted. Zero knowledge. Open source.</p>
+        <nav>
+          <a href="/faq">FAQ</a> | 
+          <a href="/terms">Terms</a> | 
+          <a href="/privacy">Privacy</a> | 
+          <a href="/imprint">Imprint</a>
+        </nav>
+      </footer>
+    </div>
+
+    <!-- Reveal view (shown when hash route is #/s/:token/:key) -->
+    <div id="reveal-view" class="hidden">
+      <header>
+        <h1><a href="/">Secrets</a></h1>
+      </header>
+
+      <main>
+        <section class="reveal-card">
+          <div id="loading-state" class="state">
+            <div class="spinner"></div>
+            <p>Retrieving secret...</p>
+          </div>
+
+          <div id="not-found-state" class="state hidden">
+            <div class="icon-large">🔍</div>
+            <h2>Secret Not Found</h2>
+            <p>This secret has either expired, been viewed already, or never existed.</p>
+            <a href="/" class="btn-secondary">Create a New Secret</a>
+          </div>
+
+          <div id="success-state" class="state hidden">
+            <h2>Secret Retrieved</h2>
+            <p class="info-text">✅ This secret has been deleted and the link won't work again.</p>
+            
+            <div class="secret-display">
+              <pre id="secret-text"></pre>
+            </div>
+            
+            <button id="copy-secret-btn" class="btn-primary">Copy Secret</button>
+            
+            <div class="actions">
+              <a href="/" class="btn-secondary">Create Another Secret</a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+  <script src="/cookie-banner.js"></script>
+</body>
+</html>

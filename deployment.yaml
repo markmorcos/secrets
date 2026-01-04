@@ -1,0 +1,29 @@
+version: 0.4.7
+
+namespace: secrets
+project: secrets
+
+services:
+  - name: secrets
+    image: ghcr.io/markmorcos/secrets
+    port: 8000
+    env:
+      - name: NODE_ENV
+        value: production
+
+      - name: DATABASE_URL
+        valueFrom:
+          secretKeyRef:
+            name: database-secret
+            key: DATABASE_URL
+
+      - name: TOKEN_PEPPER
+        valueFrom:
+          secretKeyRef:
+            name: token-secret
+            key: TOKEN_PEPPER
+
+    ingress:
+      host: secrets.morcos.tech
+      path: /
+      pathType: Prefix

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How It Works — Secrets</title>
+  <meta name="description" content="Learn how Secrets uses client-side AES-256-GCM encryption and zero-knowledge architecture to protect your sensitive data. Step-by-step explanation.">
+  <link rel="canonical" href="https://secrets.morcos.tech/how-it-works">
+  <meta name="robots" content="index, follow">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1><a href="/">Secrets</a></h1>
+    </header>
+
+    <main class="content-page">
+      <article>
+        <h1>How It Works</h1>
+        
+        <section>
+          <h2>Overview</h2>
+          <p>Secrets uses end-to-end encryption to ensure your sensitive data is never exposed. The encryption happens entirely in your browser. The server only stores encrypted blobs it cannot decrypt.</p>
+        </section>
+
+        <section>
+          <h2>Step-by-Step Process</h2>
+          
+          <h3>Creating a Secret</h3>
+          <ol>
+            <li><strong>You paste your secret.</strong> It stays in your browser.</li>
+            <li><strong>Generate encryption key.</strong> A random 256-bit AES key is generated in your browser using the Web Crypto API.</li>
+            <li><strong>Encrypt locally.</strong> Your secret is encrypted using AES-256-GCM. A unique IV (initialization vector) is generated for each secret.</li>
+            <li><strong>Upload ciphertext.</strong> Only the encrypted blob is sent to the server. The server cannot decrypt it.</li>
+            <li><strong>Get shareable link.</strong> The link contains the token (server-side identifier) and the encryption key (client-side, never sent to server).</li>
+          </ol>
+
+          <h3>Viewing a Secret</h3>
+          <ol>
+            <li><strong>Recipient clicks link.</strong> The token and key are parsed from the URL fragment (#).</li>
+            <li><strong>Fetch ciphertext.</strong> The browser requests the encrypted blob from the server using the token.</li>
+            <li><strong>Server deletes after retrieval.</strong> The encrypted data is immediately deleted from the database after being sent.</li>
+            <li><strong>Decrypt in browser.</strong> The encryption key (from the URL fragment) is used to decrypt the ciphertext locally.</li>
+            <li><strong>Display secret.</strong> The plaintext is shown only to the recipient.</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>Client-Side Responsibilities</h2>
+          <ul>
+            <li>Generating encryption keys</li>
+            <li>Encrypting and decrypting all secrets</li>
+            <li>Keeping the encryption key in the URL fragment (never sent to server)</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Server-Side Responsibilities</h2>
+          <ul>
+            <li>Storing encrypted ciphertext temporarily</li>
+            <li>Deleting secrets after retrieval or expiration</li>
+            <li>Enforcing TTL (time-to-live) limits</li>
+            <li>Providing encrypted blobs on request (one-time only)</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Why URL Fragments Matter</h2>
+          <p>The encryption key is placed in the URL fragment (the part after #). This fragment is never sent to the server in HTTP requests. Only your browser sees it. This ensures zero-knowledge architecture.</p>
+        </section>
+
+        <section>
+          <h2>Encryption Details</h2>
+          <ul>
+            <li><strong>Algorithm:</strong> AES-256-GCM</li>
+            <li><strong>Key size:</strong> 256 bits (32 bytes)</li>
+            <li><strong>IV size:</strong> 96 bits (12 bytes), randomly generated per secret</li>
+            <li><strong>Key derivation:</strong> Direct random generation via Web Crypto API</li>
+            <li><strong>Encoding:</strong> Base64URL for URL-safe transmission</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>What We Don't Do</h2>
+          <ul>
+            <li>We don't store plaintext secrets</li>
+            <li>We don't log IP addresses</li>
+            <li>We don't track users</li>
+            <li>We don't decrypt your data</li>
+            <li>We don't have access to encryption keys</li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer>
+      <p>End-to-end encrypted. Zero knowledge. Open source.</p>
+      <nav>
+        <a href="/">Home</a> | 
+        <a href="/security">Security</a> | 
+        <a href="/faq">FAQ</a> | 
+        <a href="/privacy">Privacy</a> | 
+        <a href="/terms">Terms</a> | 
+        <a href="/imprint">Imprint</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="/cookie-banner.js"></script>
+</body>
+</html>
